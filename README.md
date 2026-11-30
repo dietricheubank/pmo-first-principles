@@ -2,7 +2,7 @@
 
 **Project management fundamentals for everyone who leads projects—even when their job title isn't “Project Manager.”**
 
-A public, independent learning toolkit with ten concise lessons, real-world-style fictional examples, a knowledge check, downloadable practice templates, and a lightweight self-assessment. Open the [learning academy](https://dietricheubank.github.io/pmo-first-principles/) after site publication, or run locally with `python -m http.server 8000` and visit `http://localhost:8000`.
+A public, independent learning toolkit with ten concise lessons, real-world-style fictional examples, a knowledge check, downloadable practice templates, and a lightweight self-assessment. Open the [learning academy](https://dietricheubank.github.io/pmo-first-principles/), or run locally with `python -m http.server 8000` and visit `http://localhost:8000`.
 
 ## Purpose
 
