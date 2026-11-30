@@ -1,16 +1,17 @@
 # PMO First Principles
 
-**Project management fundamentals for everyone who leads projects—even when their job title isn't “Project Manager.”**
+[![Curriculum and assessment tests](https://github.com/dietricheubank/pmo-first-principles/actions/workflows/test.yml/badge.svg)](https://github.com/dietricheubank/pmo-first-principles/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A public, independent learning toolkit with ten concise lessons, real-world-style fictional examples, a knowledge check, downloadable practice templates, and a lightweight self-assessment. Open the [learning academy](https://dietricheubank.github.io/pmo-first-principles/), or run locally with `python -m http.server 8000` and visit `http://localhost:8000`.
+A free, ten-lesson course in project management for people who lead work without "project manager" in their title.
 
-## Purpose
+**The decision it supports:** what does a team that runs projects need to get better at first? Most people who lead projects never had training, and most courses assume a certification track. This one goes from a vague request to a measurable, well-governed outcome in ten short lessons, then a self-assessment points the team at its weakest areas.
 
-Create a practical, accessible path from vague request to well-governed, measurable outcome. No PMI certification or formal PM role is required.
+[![The course: lesson list, a fictional scenario and a practice exercise](docs/images/course.png)](https://dietricheubank.github.io/pmo-first-principles/)
 
-The project is informed by the author's experience developing broad project management enablement resources at The Ohio State University. **This is newly written educational material**, not a reproduction of university-owned courses, slides, graphics, files, or official standards. No endorsement or affiliation is implied.
+**[Open the course](https://dietricheubank.github.io/pmo-first-principles/)**. No account, no tracking; progress stays in your browser.
 
-## Modules
+## What's in it
 
 1. Projects and outcomes
 2. The sponsor and the charter
@@ -23,40 +24,46 @@ The project is informed by the author's experience developing broad project mana
 9. Change control and governance
 10. Transition, closure and benefits
 
-## Use
+Each lesson has a fictional scenario, a practice exercise and a knowledge check. Alongside them:
 
-1. Read the lesson and fictional scenario.
-2. Work through the exercise using the corresponding [templates](templates/).
-3. Answer the knowledge check and review your results.
-4. Run the [maturity self-assessment](assess.py) for a quick improvement conversation, not an audit or certification.
+- **[Templates](templates/)** for the charter, stakeholder plan, milestone plan, RAID log, status report, change request and operational handoff.
+- **A [capstone scenario](examples/capstone-scenario.md)** with a [ten-dimension rubric](instructor/capstone-rubric.md), a better test of applied skill than multiple choice.
+- **A [facilitator guide](instructor/README.md)** for running it as a workshop.
+- **A team self-assessment** across eight domains, which names the three to work on first.
 
-The web course persists progress only in browser local storage. Use Reset to clear it. No accounts, server or analytics.
-
-## Command-line maturity assessment
+## Quick start
 
 ```bash
+git clone https://github.com/dietricheubank/pmo-first-principles.git
+cd pmo-first-principles
+python -m http.server 8000          # then open http://localhost:8000
 python assess.py examples/team-assessment.json
 python -m unittest discover -s tests -v
 ```
 
-## Quality and safeguards
+```text
+$ python assess.py examples/team-assessment.json
+{
+  "average": 2.62,
+  "stage": "Developing",
+  "focus": [
+    {"domain": "Capacity", "score": 2, "recommendation": "Review competing demand with actual role availability."},
+    {"domain": "Governance", "score": 2, "recommendation": "Establish proportionate approval and change control."},
+    {"domain": "Planning", "score": 2, "recommendation": "Define deliverables, milestones and dependency owners."}
+  ]
+}
+```
 
-- Ten lessons stored as versionable JSON; validated by Python tests.
-- HTML web academy uses vanilla JavaScript and responsive CSS.
-- Synthetic case studies, invented examples and no employer-specific data.
-- Completion badge is **informal**, not a professional credential.
-- MIT-licensed original content and code; third-party trademarks excluded.
+Lessons live in [`lessons.json`](lessons.json) and the tests check that all ten lessons are complete and every knowledge check has a valid answer.
 
-## Roadmap
+## Origin and limits
 
-Add instructor guides, optional group exercises, deeper scenario simulations, accessible downloadable worksheets, expanded question bank, original instructional video narration and printable study packets.
+I built project management enablement resources at The Ohio State University. **This is newly written material**, not a reproduction of university-owned courses, slides, files or official standards, and no affiliation or endorsement is implied. The completion badge is informal, not a credential. Scenarios and examples are invented.
 
-## Original OSU documentation
+## How I built this
 
-The author led development of an OSU PM Resource Center. The original training decks and job aids were **not available** when this public repository was initially authored; module titles and content are new, not claimed to match the historical course. University-owned material should be referenced or adapted only with appropriate authorization.
+The lesson sequence and the judgment calls come from my own years leading portfolio and PMO work. I use AI assistants, including Claude, to draft lessons, code, tests and documentation, and the tests run on every change.
 
-## Instructor resources and applied learning
+## License
 
-The [facilitator guide](instructor/README.md) adds a repeatable workshop structure and discussion prompts. Learners can use the [fictional capstone scenario](examples/capstone-scenario.md) across the entire course and receive feedback from a [ten-dimension assessment rubric](instructor/capstone-rubric.md).
-
-The capstone is a more meaningful measure of applied skill than multiple-choice knowledge checks alone; it remains informal education, not certification.
+[MIT](LICENSE). Third-party trademarks are excluded.
